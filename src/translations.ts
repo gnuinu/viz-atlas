@@ -1,5 +1,11 @@
 // Korean source messages and their English equivalents. Numeric placeholders are interpolated.
 export const english: Record<string, string> = {
+  '선택한 조건에 해당하는 샘플이 없습니다.': 'No samples match these filters.',
+  '시나리오 탐색': 'Explore scenarios',
+  '날짜별 잔차 분포': 'Daily residual distributions',
+  '각 곡선은 하루의 잔차 분포를 나타냅니다.':
+    'Each curve shows one day’s distribution of residuals.',
+  '분포를 살펴볼 날짜': 'Date to explore',
   '허용 오차 이내': 'Within tolerance',
   '허용 오차 초과': 'Outside tolerance',
   '평균 잔차': 'Mean residual',
