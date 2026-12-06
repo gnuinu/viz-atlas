@@ -362,3 +362,18 @@ test('language works with blocked storage and synchronizes across tabs', async (
   await page.getByRole('combobox', { name: 'Display language' }).selectOption('ko')
   await expect(page.getByRole('heading', { name: '예측 결과를 한눈에' })).toBeVisible()
 })
+
+test('the atlas follows the selected date and filtered observations', async ({ page }) => {
+  await page.goto('./?scenario=drift&model=B&machine=EQ-03')
+  const day = page.getByRole('slider', { name: '분포를 살펴볼 날짜' })
+  await day.focus()
+  await day.press('Home')
+  await day.press('ArrowRight')
+  const date = '2026-09-02'
+  await expect(day).toHaveAttribute('aria-valuetext', date)
+  const rows = createDataset('drift', 'B').filter((r) => r.date === date && r.machine === 'EQ-03')
+  const expected = rows.reduce((sum, r) => sum + r.residual, 0) / rows.length
+  await expect(page.locator('.atlas-readout b')).toHaveText(expected.toFixed(1) + ' nm')
+  await page.getByRole('button', { name: '시나리오 탐색' }).click()
+  await expect(page.getByRole('combobox', { name: '시나리오' })).toBeFocused()
+})

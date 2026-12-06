@@ -25,6 +25,7 @@ import {
   X,
 } from 'lucide-react'
 import { useTheme } from './useTheme'
+import { ResidualAtlas } from './ResidualAtlas'
 import { ChartCard } from './ChartCard'
 import { CalibrationPanel, ComparisonView } from './AdvancedDiagnostics'
 import { filterObservations } from './diagnostics'
@@ -359,15 +360,33 @@ export default function App() {
         <main id="main-content">
           {page === 'lab' ? (
             <>
-              <div className="page-intro">
-                <div>
-                  <div className="eyebrow">
-                    <span className="eyebrow-line" /> {t('Prediction Lab · 실제값과 예측값')}{' '}
+              <section className="atlas-cover" aria-labelledby="atlas-title">
+                <div className="atlas-cover-copy">
+                  <div className="atlas-masthead">
+                    <span aria-hidden="true" /> Prediction Lab
                   </div>
-                  <h1>{t('예측 결과를 한눈에')}</h1>
-                  <p className="intro-copy">
-                    {t('실제값과 예측값, 숫자 뒤에 숨은 패턴을 살펴보세요.')}
-                  </p>
+                  <h1 id="atlas-title">{t('예측 결과를 한눈에')}</h1>
+                  <p>{t('실제값과 예측값, 숫자 뒤에 숨은 패턴을 살펴보세요.')}</p>
+                  <button
+                    className="atlas-explore"
+                    onClick={() => document.getElementById('scenario-select')?.focus()}
+                  >
+                    {t('시나리오 탐색')} <ArrowRight size={17} />
+                  </button>
+                </div>
+                <ResidualAtlas data={data} />
+              </section>
+              <div className="atlas-tools">
+                <div className="dataset-strip">
+                  <span className="dataset-icon">
+                    <ScanLine size={17} />
+                  </span>
+                  <strong>{t('반도체 박막 두께 예측')}</strong>
+                  <span className="strip-divider" />
+                  <span>{t('설비 3대')}</span>
+                  <span className="strip-dot">·</span>
+                  <span>2026.09.01 – 09.30</span>
+                  <span className="synthetic-tag">{t('합성 데이터')}</span>
                 </div>
                 <div className="intro-actions">
                   <button className="button" onClick={copyLink}>
@@ -378,17 +397,6 @@ export default function App() {
                   </button>
                 </div>
               </div>
-              <div className="dataset-strip">
-                <span className="dataset-icon">
-                  <ScanLine size={17} />
-                </span>
-                <strong>{t('반도체 박막 두께 예측')}</strong>
-                <span className="strip-divider" />
-                <span>{t('설비 3대')}</span>
-                <span className="strip-dot">·</span>
-                <span>2026.09.01 – 09.30</span>
-                <span className="synthetic-tag">{t('합성 데이터')}</span>
-              </div>
               <section className="control-panel" aria-label={t('데이터 탐색 설정')}>
                 <div className="control-main">
                   <label className="scenario-field">
@@ -397,6 +405,7 @@ export default function App() {
                     </span>
                     <span className="select-wrap">
                       <select
+                        id="scenario-select"
                         value={scenario}
                         onChange={(e) =>
                           update({ scenario: e.target.value as Settings['scenario'] })
@@ -582,7 +591,7 @@ export default function App() {
                   {data.length} observations
                 </span>
               </div>
-              <div id="analysis-panel" role="tabpanel" aria-labelledby={`tab-${view}`}>
+              <div key={view} id="analysis-panel" role="tabpanel" aria-labelledby={`tab-${view}`}>
                 {view === 'diagnostics' ? (
                   <>
                     <div className="chart-grid">
