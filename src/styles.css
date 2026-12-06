@@ -179,6 +179,7 @@ a {
 button:focus-visible,
 a:focus-visible,
 select:focus-visible,
+.scenario-field select:focus,
 input:focus-visible,
 [tabindex]:focus-visible {
   outline: 3px solid var(--blue);

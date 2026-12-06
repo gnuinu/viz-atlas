@@ -170,6 +170,17 @@ export default function App() {
   function select(id: string) {
     setSelectedId((old) => (old === id ? null : id))
   }
+  function exploreScenarios() {
+    const select = document.getElementById('scenario-select')
+    if (!select) return
+    select.focus({ preventScroll: true })
+    select.closest('section')?.scrollIntoView({
+      block: 'start',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'instant'
+        : 'smooth',
+    })
+  }
   function launch(nextView: View) {
     const next = { ...settings, view: nextView }
     history.pushState(
@@ -367,10 +378,7 @@ export default function App() {
                   </div>
                   <h1 id="atlas-title">{t('예측 결과를 한눈에')}</h1>
                   <p>{t('실제값과 예측값, 숫자 뒤에 숨은 패턴을 살펴보세요.')}</p>
-                  <button
-                    className="atlas-explore"
-                    onClick={() => document.getElementById('scenario-select')?.focus()}
-                  >
+                  <button className="atlas-explore" onClick={exploreScenarios}>
                     {t('시나리오 탐색')} <ArrowRight size={17} />
                   </button>
                 </div>

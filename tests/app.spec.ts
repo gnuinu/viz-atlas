@@ -376,4 +376,8 @@ test('the atlas follows the selected date and filtered observations', async ({ p
   await expect(page.locator('.atlas-readout b')).toHaveText(expected.toFixed(1) + ' nm')
   await page.getByRole('button', { name: '시나리오 탐색' }).click()
   await expect(page.getByRole('combobox', { name: '시나리오' })).toBeFocused()
+  const panel = page.getByRole('region', { name: '데이터 탐색 설정' })
+  await expect
+    .poll(() => panel.evaluate((el) => Math.abs(el.getBoundingClientRect().top)))
+    .toBeLessThan(32)
 })
