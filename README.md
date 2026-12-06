@@ -56,7 +56,7 @@
 
 첫 방문에는 시스템 테마를 따르며 직접 선택한 테마는 브라우저에 저장됩니다. 차트, 히트맵, 표, 가이드까지 테마가 적용되고 모바일에서도 동일한 분석 기능을 사용할 수 있습니다.
 
-![차트와 제어 패널까지 적용되는 다크 테마](docs/images/dark-mode.png)
+![다크 테마에서 본 실제값·예측값 산점도와 오차 추세 차트](docs/images/dark-mode.png)
 
 <p align="center">
   <img src="docs/images/mobile.png" alt="모바일 첫 화면의 날짜별 잔차 분포와 날짜 슬라이더" width="320" />
