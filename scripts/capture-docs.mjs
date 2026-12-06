@@ -9,7 +9,7 @@ await mkdir(output, { recursive: true })
 const browser = await chromium.launch(process.env.PW_CHROME ? { channel: 'chrome' } : {})
 try {
   const context = await browser.newContext({
-    viewport: { width: 1440, height: 1440 },
+    viewport: { width: 1440, height: 900 },
     deviceScaleFactor: 1,
     colorScheme: 'light',
     reducedMotion: 'reduce',
@@ -42,6 +42,7 @@ try {
     console.log(`Captured ${name}.png`)
   }
   await capture('prediction-lab', '?scenario=equipment&view=diagnostics')
+  await capture('prediction-lab-en', '?scenario=equipment&view=diagnostics', { language: 'en' })
   await capture('conditional-comparison', '?scenario=equipment&view=comparison', {
     fullPage: true,
   })
@@ -50,8 +51,7 @@ try {
   })
   await capture('visualization-library', '#patterns', { fullPage: true })
   await capture('dark-mode', '?scenario=equipment&view=diagnostics', { dark: true })
-  await capture('prediction-lab-en', '?scenario=equipment&view=diagnostics', { language: 'en' })
-  await page.setViewportSize({ width: 390, height: 1800 })
+  await page.setViewportSize({ width: 390, height: 844 })
   await capture('mobile', '?scenario=equipment&view=diagnostics')
   await capture('mobile-en', '?scenario=equipment&view=diagnostics', { language: 'en' })
   if (errors.length) throw new Error(errors.join('\n'))

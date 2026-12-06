@@ -10,7 +10,9 @@ An interactive React lab for actual vs. predicted values. Go beyond one average 
 
 **[Open the English demo →](https://gnuinu.github.io/viz-atlas/?lang=en)** · [Visualization library](https://gnuinu.github.io/viz-atlas/?lang=en#patterns) · [Reading guide & notes](https://gnuinu.github.io/viz-atlas/?lang=en#guide)
 
-![Prediction Lab in English: controls, metrics, parity plot, and residual plot](docs/images/prediction-lab-en.png)
+![Prediction Lab opening screen with the selected day's residual distribution highlighted in orange among the teal curves.](docs/images/prediction-lab-en.png)
+
+Each curve shows one day’s distribution of residuals (actual minus predicted). Hover over a curve or move the date slider to highlight that day in orange and read its mean residual in nm. Choose **Explore scenarios** to change the model or machine and see how the distributions shift.
 
 > **Prediction Lab** uses synthetic semiconductor thin-film thickness predictions. All observations and model outputs are reproducible educational simulations, not real manufacturing data or measured model performance.
 
@@ -52,7 +54,7 @@ An interactive React lab for actual vs. predicted values. Go beyond one average 
 Use the header language selector to switch between **한국어** and **English**. Your choice is saved in browser storage and synchronized across tabs. A shared URL with `lang=en` or `lang=ko` takes precedence over the saved preference. Switching languages preserves analysis conditions, selected samples, theme, metrics, and CSV content. Language changes also work when browser storage is restricted.
 
 <p align="center">
-  <img src="docs/images/mobile-en.png" alt="English Prediction Lab on a 390px-wide mobile viewport" width="320" />
+  <img src="docs/images/mobile-en.png" alt="Daily residual distributions and date slider on the English mobile opening screen" width="320" />
 </p>
 
 Screenshots show the actual v0.4.0 app. [Capture instructions](docs/SCREENSHOTS.md) include a script for regenerating Korean and English images.

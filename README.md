@@ -13,7 +13,9 @@
 
 **[라이브 데모 →](https://gnuinu.github.io/viz-atlas/)** · [시각화 라이브러리](https://gnuinu.github.io/viz-atlas/#patterns) · [읽는 법 & 노트](https://gnuinu.github.io/viz-atlas/#guide)
 
-![Prediction Lab: 실제값과 예측값 산점도, 잔차와 성능 지표](docs/images/prediction-lab.png)
+![Prediction Lab 첫 화면. 청록색 곡선 사이에 선택한 날짜의 잔차 분포가 주황색으로 표시됩니다.](docs/images/prediction-lab.png)
+
+첫 화면의 곡선 하나는 하루 동안의 잔차(실제값 − 예측값) 분포입니다. 곡선에 마우스를 올리거나 날짜 슬라이더를 움직이면 그날의 곡선이 주황색으로 강조되고 평균 잔차가 nm 단위로 표시됩니다. **시나리오 탐색**을 눌러 모델이나 설비를 바꾸면 같은 그림에서 오차 분포가 어떻게 달라지는지 볼 수 있습니다.
 
 > 첫 컬렉션 **Prediction Lab**은 가상의 반도체 박막 두께 예측을 다룹니다. 모든 데이터와 모델 예측은 재현 가능한 교육용 합성 데이터이며 실제 제조 성능을 나타내지 않습니다.
 
@@ -57,7 +59,7 @@
 ![차트와 제어 패널까지 적용되는 다크 테마](docs/images/dark-mode.png)
 
 <p align="center">
-  <img src="docs/images/mobile.png" alt="390px 너비의 모바일 화면의 Prediction Lab과 분석 조건 패널" width="320" />
+  <img src="docs/images/mobile.png" alt="모바일 첫 화면의 날짜별 잔차 분포와 날짜 슬라이더" width="320" />
 </p>
 
 캡처는 실제 앱 v0.4.0 화면입니다. 재생성 방법은 [캡처 안내](docs/SCREENSHOTS.md)에 정리했습니다.
