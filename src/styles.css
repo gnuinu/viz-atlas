@@ -421,6 +421,15 @@ h3 {
   font-size: 13px;
   color: var(--muted);
 }
+.gnuinu-home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  margin: 0 -6px 0 -10px;
+}
 .breadcrumb strong {
   color: var(--text);
   font-weight: 600;
@@ -2794,6 +2803,10 @@ html[lang='en'] .chart-heading {
   }
   .topbar-right {
     flex-shrink: 0;
+  }
+  /* 저장소 링크는 옆 메뉴에도 있어 좁은 화면에서는 홈 표시에 자리를 내준다. */
+  .topbar-right > .icon-button {
+    display: none;
   }
   .language-select {
     max-width: 76px;

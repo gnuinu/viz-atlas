@@ -24,6 +24,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react'
+import { HomeLink } from './HomeLink'
 import { useTheme } from './useTheme'
 import { ResidualAtlas } from './ResidualAtlas'
 import { ChartCard } from './ChartCard'
@@ -303,6 +304,7 @@ export default function App() {
       <div className="workspace">
         <header className="topbar">
           <div className="breadcrumb">
+            <HomeLink className="gnuinu-home" />
             <button
               className="icon-button mobile-menu"
               onClick={() => setSidebarOpen(!sidebarOpen)}
