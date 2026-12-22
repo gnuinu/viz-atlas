@@ -11,7 +11,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white)
 ![Vite 8](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
 
-**[라이브 데모 →](https://gnuinu.github.io/viz-atlas/)** · [시각화 라이브러리](https://gnuinu.github.io/viz-atlas/#patterns) · [읽는 법 & 노트](https://gnuinu.github.io/viz-atlas/#guide)
+**[라이브 데모 →](https://www.gnuinu.com/viz-atlas/)** · [시각화 라이브러리](https://www.gnuinu.com/viz-atlas/#patterns) · [읽는 법 & 노트](https://www.gnuinu.com/viz-atlas/#guide)
 
 ![Prediction Lab 첫 화면. 청록색 곡선 사이에 선택한 날짜의 잔차 분포가 주황색으로 표시됩니다.](docs/images/prediction-lab.png)
 
@@ -25,12 +25,12 @@
 
 | 탐색할 질문                    | 데모                                                                                                     | 살펴볼 내용                                     |
 | ------------------------------ | -------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| 좋은 예측은 어떤 모양일까?     | [균형 잡힌 예측](https://gnuinu.github.io/viz-atlas/?scenario=balanced&view=diagnostics#lab)             | 기울기 1의 기준선과 0을 중심으로 퍼진 잔차      |
-| 상관관계가 높으면 정확할까?    | [일정한 과대예측](https://gnuinu.github.io/viz-atlas/?scenario=bias&view=diagnostics#lab)                | 대각선에서 이동한 점과 음수 잔차                |
-| 큰 값에서도 오차가 같을까?     | [이분산](https://gnuinu.github.io/viz-atlas/?scenario=hetero&view=diagnostics#lab)                       | 실제값이 커질수록 넓어지는 잔차 분포            |
-| 평균이 놓친 조건은 무엇일까?   | [특정 설비의 성능 저하](https://gnuinu.github.io/viz-atlas/?scenario=equipment&view=comparison#lab)      | EQ-03의 오차와 같은 표본에 대한 모델 A/B 개선도 |
-| 좁은 예측 구간은 믿을 만할까?  | [과신하는 구간](https://gnuinu.github.io/viz-atlas/?scenario=overconfident&model=A&view=uncertainty#lab) | 목표 포함률과 실제 포함률, 구간 폭의 관계       |
-| 시간이 지나도 성능이 유지될까? | [시간에 따른 성능 저하](https://gnuinu.github.io/viz-atlas/?scenario=drift&view=time#lab)                | 평가 후반의 편향과 일별 오차 변화               |
+| 좋은 예측은 어떤 모양일까?     | [균형 잡힌 예측](https://www.gnuinu.com/viz-atlas/?scenario=balanced&view=diagnostics#lab)             | 기울기 1의 기준선과 0을 중심으로 퍼진 잔차      |
+| 상관관계가 높으면 정확할까?    | [일정한 과대예측](https://www.gnuinu.com/viz-atlas/?scenario=bias&view=diagnostics#lab)                | 대각선에서 이동한 점과 음수 잔차                |
+| 큰 값에서도 오차가 같을까?     | [이분산](https://www.gnuinu.com/viz-atlas/?scenario=hetero&view=diagnostics#lab)                       | 실제값이 커질수록 넓어지는 잔차 분포            |
+| 평균이 놓친 조건은 무엇일까?   | [특정 설비의 성능 저하](https://www.gnuinu.com/viz-atlas/?scenario=equipment&view=comparison#lab)      | EQ-03의 오차와 같은 표본에 대한 모델 A/B 개선도 |
+| 좁은 예측 구간은 믿을 만할까?  | [과신하는 구간](https://www.gnuinu.com/viz-atlas/?scenario=overconfident&model=A&view=uncertainty#lab) | 목표 포함률과 실제 포함률, 구간 폭의 관계       |
+| 시간이 지나도 성능이 유지될까? | [시간에 따른 성능 저하](https://www.gnuinu.com/viz-atlas/?scenario=drift&view=time#lab)                | 평가 후반의 편향과 일별 오차 변화               |
 
 ## 화면으로 보는 주요 기능
 
@@ -62,7 +62,7 @@
   <img src="docs/images/mobile.png" alt="모바일 첫 화면의 날짜별 잔차 분포와 날짜 슬라이더" width="320" />
 </p>
 
-캡처는 실제 앱 v0.4.0 화면입니다. 재생성 방법은 [캡처 안내](docs/SCREENSHOTS.md)에 정리했습니다.
+캡처는 실제 앱 v0.5.0 화면입니다. 재생성 방법은 [캡처 안내](docs/SCREENSHOTS.md)에 정리했습니다.
 
 ## 어떤 차트를 고를까?
 
@@ -91,7 +91,7 @@
 
 상단 언어 선택에서 **한국어 / English**를 전환할 수 있습니다. 메뉴, 6개 시나리오, 차트 축·툴팁·접근성 설명, 라이브러리, 해석 가이드까지 번역했습니다.
 
-- [영어 데모 바로 열기](https://gnuinu.github.io/viz-atlas/?lang=en)
+- [영어 데모 바로 열기](https://www.gnuinu.com/viz-atlas/?lang=en)
 - 선택한 언어는 브라우저에 저장되며 `lang=ko` / `lang=en` 공유 URL로 지정할 수 있습니다. URL 언어가 저장된 설정보다 우선합니다.
 - 언어 전환은 분석 조건·선택된 표본·테마·계산 수치·CSV 내용을 유지합니다.
 - 저장소가 제한된 브라우저에서도 전환할 수 있으며, 같은 브라우저의 다른 탭과 선택을 동기화합니다.

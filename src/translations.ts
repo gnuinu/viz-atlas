@@ -91,6 +91,8 @@ export const english: Record<string, string> = {
   'CSV 내보내기': 'Export CSV',
   '반도체 박막 두께 예측': 'Semiconductor thin-film thickness prediction',
   '설비 3대': '3 machines',
+  '비교 모델 바꾸기': 'Switch compared model',
+  '표본 {0}개': '{0} observations',
   '합성 데이터': 'Synthetic data',
   시나리오: 'Scenario',
   '비교 모델': 'Compare models',

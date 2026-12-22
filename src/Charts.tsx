@@ -28,7 +28,10 @@ function useWidth() {
   const ref = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(400)
   useEffect(() => {
-    const observer = new ResizeObserver((entries) => setWidth(entries[0].contentRect.width))
+    const observer = new ResizeObserver((entries) =>
+      // 화면에 놓이기 전에는 폭이 0으로 들어와 막대와 상자의 폭이 음수가 된다.
+      setWidth(Math.max(200, entries[0].contentRect.width)),
+    )
     if (ref.current) observer.observe(ref.current)
     return () => observer.disconnect()
   }, [])

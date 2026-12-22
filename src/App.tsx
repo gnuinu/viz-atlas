@@ -44,6 +44,17 @@ import {
 } from './data'
 import type { ActualBand, Model, Settings, View } from './data'
 
+/**
+ * 조건이 담긴 링크로 들어왔는가. 앱이 뜨면 주소에 조건을 늘 써 넣으므로 그 전에 한 번만 읽는다.
+ * 새로고침과 뒤로 가기는 브라우저가 보던 자리를 되돌려 주니 건드리지 않는다.
+ */
+const openedWithConditions =
+  /[?&](scenario|view|machine|band)=/.test(location.search) &&
+  (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)
+    ?.type === 'navigate'
+
+const prefersStill = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 type Page = 'lab' | 'patterns' | 'guide'
 function readPage(): Page {
   return location.hash === '#patterns' ? 'patterns' : location.hash === '#guide' ? 'guide' : 'lab'
@@ -104,7 +115,24 @@ export default function App() {
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [showSamples, setShowSamples] = useState(false)
   const [toast, setToast] = useState('')
+  /** 라이브러리 카드에서 고른 차트. 분석 화면이 그려진 다음 그 자리로 내려간다. */
+  const [target, setTarget] = useState<string | null>(null)
   const { scenario, model, machine, tolerance, view, band } = settings
+  useEffect(() => {
+    if (openedWithConditions && readPage() === 'lab')
+      document.querySelector('.control-panel')?.scrollIntoView({ block: 'start' })
+  }, [])
+  useEffect(() => {
+    if (!target) return
+    const card = document.getElementById(target)
+    card?.scrollIntoView({ block: 'start' })
+    card?.classList.add('is-target')
+    const id = window.setTimeout(() => {
+      card?.classList.remove('is-target')
+      setTarget(null)
+    }, 1600)
+    return () => clearTimeout(id)
+  }, [target])
   useEffect(() => {
     history.replaceState(
       null,
@@ -177,12 +205,10 @@ export default function App() {
     select.focus({ preventScroll: true })
     select.closest('section')?.scrollIntoView({
       block: 'start',
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        ? 'instant'
-        : 'smooth',
+      behavior: prefersStill() ? 'instant' : 'smooth',
     })
   }
-  function launch(nextView: View) {
+  function launch(nextView: View, chart?: string) {
     const next = { ...settings, view: nextView }
     history.pushState(
       null,
@@ -193,7 +219,8 @@ export default function App() {
     setSelectedId(null)
     setPage('lab')
     setSidebarOpen(false)
-    window.scrollTo({ top: 0 })
+    if (chart) setTarget(`chart-${chart}`)
+    else window.scrollTo({ top: 0 })
   }
   async function copyLink() {
     try {
@@ -296,7 +323,7 @@ export default function App() {
             <ArrowUpRight size={13} />
           </a>
           <div className="sidebar-version">
-            Viz Atlas <span>v0.4</span>
+            Viz Atlas <span>v0.5</span>
           </div>
         </div>
       </aside>
@@ -596,10 +623,26 @@ export default function App() {
                     </button>
                   ))}
                 </div>
-                <span className="sample-count">
-                  <i />
-                  {data.length} observations
-                </span>
+                <div className="toolbar-state">
+                  <button
+                    type="button"
+                    className="model-switch"
+                    aria-label={t('비교 모델 바꾸기')}
+                    title={t('비교 모델 바꾸기')}
+                    onClick={() => update({ model: model === 'A' ? 'B' : 'A' })}
+                  >
+                    <span>{t('모델')}</span>
+                    {(['A', 'B'] as Model[]).map((value) => (
+                      <b key={value} className={model === value ? 'on' : ''}>
+                        {value}
+                      </b>
+                    ))}
+                  </button>
+                  <span className="sample-count">
+                    <i />
+                    {t('표본 {0}개', data.length)}
+                  </span>
+                </div>
               </div>
               <div key={view} id="analysis-panel" role="tabpanel" aria-labelledby={`tab-${view}`}>
                 {view === 'diagnostics' ? (
@@ -969,7 +1012,7 @@ export default function App() {
                     ko: t('실제값과 얼마나 가까울까?'),
                     desc: t('대각선과 허용 오차 영역으로 예측의 일치도를 살펴봅니다.'),
                     type: 'diagnostics',
-                    no: '01',
+                    at: '01',
                     label: t('일치도'),
                     chart: 'scatter',
                   },
@@ -978,7 +1021,7 @@ export default function App() {
                     ko: t('어디에서 체계적으로 틀릴까?'),
                     desc: t('편향, 비선형 패턴, 오차 크기의 변화를 찾아봅니다.'),
                     type: 'diagnostics',
-                    no: '02',
+                    at: '02',
                     label: t('오차 구조'),
                     chart: 'residual',
                   },
@@ -987,7 +1030,7 @@ export default function App() {
                     ko: t('어떤 설비에서 문제가 생길까?'),
                     desc: t('집단별 잔차의 중앙값, 산포, 이상치를 비교합니다.'),
                     type: 'diagnostics',
-                    no: '03',
+                    at: '03',
                     label: t('집단 비교'),
                     chart: 'box',
                   },
@@ -996,7 +1039,7 @@ export default function App() {
                     ko: t('기준을 만족하는 예측은 몇 %일까?'),
                     desc: t('허용 오차에 따른 충족률을 모델별로 비교합니다.'),
                     type: 'diagnostics',
-                    no: '04',
+                    at: '04',
                     label: t('업무 기준'),
                     chart: 'ecdf',
                   },
@@ -1005,7 +1048,7 @@ export default function App() {
                     ko: t('예측 범위를 얼마나 믿을까?'),
                     desc: t('구간의 실제 포함률과 폭을 함께 검증합니다.'),
                     type: 'uncertainty',
-                    no: '05',
+                    at: '05',
                     label: t('불확실성'),
                     chart: 'interval',
                   },
@@ -1014,7 +1057,7 @@ export default function App() {
                     ko: t('언제부터 성능이 달라졌을까?'),
                     desc: t('날짜별 실제값, 예측값과 오차 추이를 탐색합니다.'),
                     type: 'time',
-                    no: '06',
+                    at: '07',
                     label: t('시간 변화'),
                     chart: 'time',
                   },
@@ -1023,7 +1066,7 @@ export default function App() {
                     ko: t('어떤 조건에서 오차가 커질까?'),
                     desc: t('설비와 실제값 구간별 오차를 탐색하고 필터로 연결합니다.'),
                     type: 'comparison',
-                    no: '07',
+                    at: '09',
                     label: t('조건별 진단'),
                     chart: 'heatmap',
                   },
@@ -1032,7 +1075,7 @@ export default function App() {
                     ko: t('새 모델은 어떤 샘플을 개선했을까?'),
                     desc: t('동일 표본의 절대오차 차이로 개선과 악화를 함께 봅니다.'),
                     type: 'comparison',
-                    no: '08',
+                    at: '10',
                     label: t('모델 비교'),
                     chart: 'paired',
                   },
@@ -1041,20 +1084,18 @@ export default function App() {
                     ko: t('목표 포함률과 실제 포함률이 맞을까?'),
                     desc: t('50–95% 목표별 전체·설비별 포함률과 구간 폭을 확인합니다.'),
                     type: 'uncertainty',
-                    no: '09',
+                    at: '11',
                     label: t('구간 보정'),
                     chart: 'calibration',
                   },
                 ].map((p) => (
                   <button
                     className="pattern-card"
-                    key={p.no}
-                    onClick={() => launch(p.type as View)}
+                    key={p.at}
+                    onClick={() => launch(p.type as View, p.at)}
                   >
                     <div className="pattern-top">
-                      <span>
-                        {p.no} / {p.label}
-                      </span>
+                      <span>{p.label}</span>
                       <ArrowUpRight size={19} />
                     </div>
                     <MiniPlot kind={p.chart} />

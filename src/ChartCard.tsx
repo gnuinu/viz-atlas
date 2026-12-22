@@ -18,7 +18,7 @@ export function ChartCard({
   footer: ReactNode
 }) {
   return (
-    <section className={`chart-card ${className}`}>
+    <section className={`chart-card ${className}`} id={`chart-${number}`}>
       <header className="chart-heading">
         <div className="chart-title-block">
           <span className="chart-number" aria-hidden="true">

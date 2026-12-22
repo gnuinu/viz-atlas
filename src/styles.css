@@ -307,7 +307,7 @@ h3 {
   padding: 1px 6px;
   background: var(--canvas);
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   border-radius: 6px;
 }
 .nav-dot {
@@ -397,7 +397,7 @@ h3 {
 .sidebar-version {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--subtle);
   padding: 14px 10px 0;
   border-top: 1px solid var(--line);
@@ -579,7 +579,7 @@ h1 {
   background: var(--surface-inset);
   color: var(--copy);
   padding: 3px 8px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   border-radius: 6px;
 }
@@ -658,7 +658,7 @@ h1 {
   font-weight: 700;
 }
 .model-hint {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   background: var(--blue-soft);
   color: var(--blue-text);
@@ -709,7 +709,7 @@ input[type='range']::-moz-range-thumb {
 .range-endpoints {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 .control-bottom {
@@ -800,7 +800,7 @@ input[type='range']::-moz-range-thumb {
   font-weight: 500;
 }
 .metric-label > span {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--subtle);
   letter-spacing: 0.3px;
   margin-left: auto;
@@ -941,7 +941,7 @@ input[type='range']::-moz-range-thumb {
   letter-spacing: -0.5px;
 }
 .chart-kicker {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   font-weight: 500;
   margin-top: 3px;
@@ -953,7 +953,7 @@ input[type='range']::-moz-range-thumb {
   background: var(--canvas);
   border-radius: 7px;
   padding: 4px 8px;
-  font-size: 11px;
+  font-size: 12px;
   white-space: nowrap;
   font-weight: 500;
 }
@@ -1058,7 +1058,7 @@ input[type='range']::-moz-range-thumb {
   stroke-dasharray: 4 5;
 }
 .reference-label {
-  font-size: 11px;
+  font-size: 12px;
   fill: var(--muted);
 }
 .data-point {
@@ -1413,7 +1413,7 @@ th:nth-child(2) {
 .status-pass,
 .status-fail {
   display: inline-block;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   border-radius: 6px;
   padding: 4px 8px;
@@ -1539,7 +1539,7 @@ th:nth-child(2) {
   border-radius: 7px;
   background: var(--blue-soft);
   color: var(--blue-text);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 .mini-plot {
@@ -1860,7 +1860,7 @@ th:nth-child(2) {
   font-weight: 650;
 }
 .heat-cell small {
-  font-size: 11px;
+  font-size: 12px;
 }
 .heat-cell:hover {
   border-color: var(--blue);
@@ -1883,7 +1883,7 @@ th:nth-child(2) {
   gap: 8px;
   padding: 7px 26px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 .heatmap-key i {
   background: linear-gradient(90deg, var(--heat-low), var(--heat-high));
@@ -2050,7 +2050,7 @@ th:nth-child(2) {
   font-weight: 700;
 }
 .calibration-legend small {
-  font-size: 11px;
+  font-size: 12px;
 }
 .calibration-table-wrap {
   padding: 15px 26px 22px 0;
@@ -2073,7 +2073,7 @@ th:nth-child(2) {
 }
 .calibration-table th small {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 400;
   margin-top: 4px;
 }
@@ -2352,7 +2352,7 @@ th:nth-child(2) {
     font-size: 13px;
   }
   .dataset-strip {
-    font-size: 11px;
+    font-size: 12px;
     gap: 6px;
     margin-bottom: 16px;
   }
@@ -2439,7 +2439,7 @@ th:nth-child(2) {
     display: none;
   }
   .metric-note {
-    font-size: 11px;
+    font-size: 12px;
   }
   .analysis-toolbar {
     align-items: flex-start;
@@ -2474,13 +2474,13 @@ th:nth-child(2) {
     width: 26px;
     height: 26px;
     border-radius: 8px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .chart-heading h2 {
     font-size: 18px;
   }
   .chart-kicker {
-    font-size: 10px;
+    font-size: 12px;
   }
   .chart-heading > .subtle-tag {
     margin-left: 35px;
@@ -2488,7 +2488,7 @@ th:nth-child(2) {
   .legend {
     margin: 18px 20px 4px;
     gap: 12px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .chart-footer {
     padding: 16px 20px;
@@ -2496,7 +2496,7 @@ th:nth-child(2) {
   }
   .chart-tooltip {
     left: 45px;
-    font-size: 11px;
+    font-size: 12px;
     padding: 10px 12px;
   }
   .insight-strip {
@@ -2534,10 +2534,10 @@ th:nth-child(2) {
     font-size: 25px;
   }
   .interval-metrics span {
-    font-size: 11px;
+    font-size: 12px;
   }
   .interval-metrics small {
-    font-size: 11px;
+    font-size: 12px;
   }
   .method-note {
     padding: 20px;
@@ -2560,17 +2560,17 @@ th:nth-child(2) {
   .samples-toggle > span > span {
     margin-left: 0;
     width: 100%;
-    font-size: 11px;
+    font-size: 12px;
   }
   .data-note {
-    font-size: 11px;
+    font-size: 12px;
     margin-bottom: 26px;
   }
   .data-note > a {
     margin-left: 0;
   }
   .page-footer {
-    font-size: 11px;
+    font-size: 12px;
     flex-direction: column;
   }
   .pattern-grid {
@@ -2617,12 +2617,12 @@ th:nth-child(2) {
   }
   .metric-switch button {
     flex: 1;
-    font-size: 11px;
+    font-size: 12px;
     padding: 9px 5px;
     min-height: 40px;
   }
   .heatmap-toolbar > span {
-    font-size: 11px;
+    font-size: 12px;
   }
   .heatmap-scroll {
     padding-left: 20px;
@@ -2639,7 +2639,7 @@ th:nth-child(2) {
   }
   .horizontal-hint {
     display: block;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--muted);
     margin: 0 20px 12px;
   }
@@ -2660,12 +2660,12 @@ th:nth-child(2) {
     font-size: 16px;
   }
   .table-heading span {
-    font-size: 11px;
+    font-size: 12px;
   }
   .calibration-legend {
     padding: 0 20px;
     gap: 10px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .calibration-table-wrap {
     padding: 0 20px 20px;
@@ -2866,7 +2866,6 @@ html[lang='en'] .nav-count {
 .atlas-readout time,
 .atlas-readout b,
 .atlas-axis {
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   font-variant-numeric: tabular-nums;
 }
 .atlas-masthead {
@@ -2874,9 +2873,8 @@ html[lang='en'] .nav-count {
   align-items: center;
   gap: 11px;
   color: #b8dedc;
-  font-size: 12px;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 600;
 }
 .atlas-masthead span {
   width: 26px;
@@ -2961,7 +2959,7 @@ html[lang='en'] .nav-count {
 }
 .atlas-axis {
   fill: #bad2d5;
-  font-size: 10px;
+  font-size: 12px;
 }
 .atlas-readout {
   padding-top: 4px;
@@ -3094,5 +3092,93 @@ html[lang='en'] .nav-count {
   .atlas-explore,
   .atlas-cover::before {
     display: none;
+  }
+}
+
+/* ---------- 붙어 다니는 분석 도구 줄 ---------- */
+@media screen {
+  .analysis-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    margin-inline: -8px;
+    padding: 10px 8px;
+    background: var(--canvas);
+  }
+  .chart-card {
+    scroll-margin-top: 66px;
+  }
+}
+.toolbar-state {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.model-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 44px;
+  padding: 5px 6px 5px 14px;
+  border-radius: 14px;
+  background: var(--surface-inset);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+.model-switch span {
+  margin-right: 7px;
+}
+.model-switch b {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+.model-switch b.on {
+  background: var(--surface-selected);
+  color: var(--blue-text);
+}
+.chart-card.is-target {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+@media (max-width: 800px) {
+  .chart-card {
+    scroll-margin-top: 116px;
+  }
+  .toolbar-state {
+    justify-content: space-between;
+    width: 100%;
+  }
+}
+@media print {
+  .model-switch {
+    display: none;
+  }
+}
+/* 모델이나 시나리오를 바꾸면 같은 표본이 새 위치로 옮겨 간다. 무엇이 달라졌는지가 움직임으로 보인다. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .data-point,
+  .pair-point,
+  .box-sample,
+  .actual-marker,
+  .time-dot,
+  .ecdf-marker {
+    transition:
+      cx 0.5s cubic-bezier(0.22, 0.72, 0.2, 1),
+      cy 0.5s cubic-bezier(0.22, 0.72, 0.2, 1),
+      opacity 0.15s;
+  }
+  .box-body,
+  .coverage-bar {
+    transition:
+      y 0.5s cubic-bezier(0.22, 0.72, 0.2, 1),
+      height 0.5s cubic-bezier(0.22, 0.72, 0.2, 1);
+  }
+  .time-line,
+  .ecdf-line {
+    transition: d 0.5s cubic-bezier(0.22, 0.72, 0.2, 1);
   }
 }

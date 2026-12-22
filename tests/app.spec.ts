@@ -5,10 +5,10 @@ import { test, expect } from '@playwright/test'
 test('filters, models, tolerance and sample selection stay in sync', async ({ page }) => {
   await page.goto('./')
   await expect(page.getByRole('heading', { name: '예측 결과를 한눈에' })).toBeVisible()
-  await expect(page.locator('.sample-count')).toHaveText('360 observations')
+  await expect(page.locator('.sample-count')).toHaveText('표본 360개')
   const before = await page.getByTestId('within-value').textContent()
   await page.getByRole('button', { name: 'EQ-03', exact: true }).click()
-  await expect(page.locator('.sample-count')).toHaveText('120 observations')
+  await expect(page.locator('.sample-count')).toHaveText('표본 120개')
   expect(await page.getByTestId('within-value').textContent()).not.toBe(before)
   await page.getByRole('button', { name: '모델 B' }).click()
   await expect(page).toHaveURL(/model=B/)
@@ -19,7 +19,7 @@ test('filters, models, tolerance and sample selection stay in sync', async ({ pa
   await expect(page.locator('.selection-strip')).toBeVisible()
   await expect(page.locator('.data-point.selected')).toHaveCount(2)
   await page.getByRole('button', { name: '초기화' }).click()
-  await expect(page.locator('.sample-count')).toHaveText('360 observations')
+  await expect(page.locator('.sample-count')).toHaveText('표본 360개')
 })
 
 test('uncertainty, time, library and guide views work with reloadable URLs', async ({ page }) => {
@@ -88,7 +88,7 @@ test('heatmap selection links paired samples, URL, other charts and CSV', async 
   await cell.click()
   await expect(cell).toHaveAttribute('aria-pressed', 'true')
   await expect(page).toHaveURL(/band=70-80/)
-  const count = Number((await page.locator('.sample-count').innerText()).split(' ')[0])
+  const count = Number((await page.locator('.sample-count').innerText()).replace(/\D/g, ''))
   expect(count).toBeGreaterThan(0)
   expect(count).toBeLessThan(36)
   await expect(page.locator('.pair-point')).toHaveCount(count)
@@ -116,7 +116,7 @@ test('heatmap selection links paired samples, URL, other charts and CSV', async 
   await expect(page.locator('.interval')).toHaveCount(count)
   await page.getByRole('tab', { name: '조건별 비교' }).click()
   await cell.click()
-  await expect(page.locator('.sample-count')).toHaveText('360 observations')
+  await expect(page.locator('.sample-count')).toHaveText('표본 360개')
 })
 
 test('calibration separates interval reliability from point accuracy', async ({ page }) => {
@@ -192,7 +192,7 @@ test('theme toggle supports keyboard, reloads, and cross-tab sync without changi
   await page.keyboard.press('Space')
   await expect(toggle).toHaveAttribute('aria-checked', 'true')
   await expect(page.locator('.control-panel')).toHaveCSS('background-color', 'rgb(25, 31, 40)')
-  await expect(page.locator('.sample-count')).toHaveText('23 observations')
+  await expect(page.locator('.sample-count')).toHaveText('표본 23개')
   await expect(page).toHaveURL(url)
   await page.reload()
   await expect(toggle).toHaveAttribute('aria-checked', 'true')
@@ -380,4 +380,43 @@ test('the atlas follows the selected date and filtered observations', async ({ p
   await expect
     .poll(() => panel.evaluate((el) => Math.abs(el.getBoundingClientRect().top)))
     .toBeLessThan(32)
+})
+
+test('library cards open the matching chart and condition links skip the cover', async ({
+  page,
+}) => {
+  await page.goto('./#patterns')
+  await page.getByRole('button', { name: /Paired Model Improvement/ }).click()
+  await expect(page.locator('#chart-10')).toBeInViewport()
+  await expect
+    .poll(() => page.locator('#chart-10').evaluate((el) => el.getBoundingClientRect().top))
+    .toBeLessThan(140)
+  await page.goto('about:blank')
+  await page.goto('./?scenario=drift&view=time#lab')
+  await expect(page.locator('.control-panel')).toBeInViewport()
+  await expect(page.locator('#atlas-title')).not.toBeInViewport()
+  await page.goto('about:blank')
+  await page.goto('./')
+  await expect(page.locator('#atlas-title')).toBeInViewport()
+})
+
+test('the toolbar stays in reach and switches models without negative chart sizes', async ({
+  page,
+}) => {
+  const errors: string[] = []
+  page.on('console', (message) => message.type() === 'error' && errors.push(message.text()))
+  await page.goto('./')
+  await page.locator('#chart-04').scrollIntoViewIfNeeded()
+  const change = page.getByRole('button', { name: '비교 모델 바꾸기' })
+  await expect(change).toBeInViewport()
+  const before = await page.getByTestId('within-value').textContent()
+  await change.click()
+  await expect(page.getByRole('button', { name: /^모델 B/ })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  expect(await page.getByTestId('within-value').textContent()).not.toBe(before)
+  for (const tab of ['조건별 비교', '불확실성', '시간별 추이'])
+    await page.getByRole('tab', { name: tab }).click()
+  expect(errors).toEqual([])
 })

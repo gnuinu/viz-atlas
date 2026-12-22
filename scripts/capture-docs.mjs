@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { chromium, expect } from '@playwright/test'
 
 // Use the deployed demo by default, or pass a local preview URL as the first argument.
-const baseUrl = process.argv[2] ?? 'https://gnuinu.github.io/viz-atlas/'
+const baseUrl = process.argv[2] ?? 'https://www.gnuinu.com/viz-atlas/'
 const output = new URL('../docs/images/', import.meta.url)
 await mkdir(output, { recursive: true })
 const browser = await chromium.launch(process.env.PW_CHROME ? { channel: 'chrome' } : {})
@@ -28,6 +28,8 @@ try {
     await page.goto(url.href)
     await expect(page.locator('html')).toHaveAttribute('lang', language)
     await expect(page.locator('html')).toHaveAttribute('data-theme', dark ? 'dark' : 'light')
+    // Links with conditions open below the cover, so return to the top before measuring.
+    await page.evaluate(() => scrollTo(0, 0))
     await expect(page.locator('main h1')).toBeVisible()
     await page.evaluate(() => document.fonts.ready)
     await page
@@ -47,6 +49,8 @@ try {
         clip = { ...bounds, height: bottom - bounds.y }
       } else {
         await page.setViewportSize({ width: page.viewportSize().width, height: bottom + 8 })
+        // Chrome can return a tiled frame when captured right after a resize.
+        await page.waitForTimeout(400)
       }
     }
     const target = selector && !clip ? page.locator(selector) : page

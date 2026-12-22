@@ -8,7 +8,7 @@ An interactive React lab for actual vs. predicted values. Go beyond one average 
 
 [![Check and deploy](https://github.com/gnuinu/viz-atlas/actions/workflows/deploy.yml/badge.svg)](https://github.com/gnuinu/viz-atlas/actions/workflows/deploy.yml)
 
-**[Open the English demo →](https://gnuinu.github.io/viz-atlas/?lang=en)** · [Visualization library](https://gnuinu.github.io/viz-atlas/?lang=en#patterns) · [Reading guide & notes](https://gnuinu.github.io/viz-atlas/?lang=en#guide)
+**[Open the English demo →](https://www.gnuinu.com/viz-atlas/?lang=en)** · [Visualization library](https://www.gnuinu.com/viz-atlas/?lang=en#patterns) · [Reading guide & notes](https://www.gnuinu.com/viz-atlas/?lang=en#guide)
 
 ![Prediction Lab opening screen with the selected day's residual distribution highlighted in orange among the teal curves.](docs/images/prediction-lab-en.png)
 
@@ -20,12 +20,12 @@ Each curve shows one day’s distribution of residuals (actual minus predicted).
 
 | Question                             | Demo                                                                                                                       | Look for                                        |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| What do good predictions look like?  | [Balanced](https://gnuinu.github.io/viz-atlas/?lang=en&scenario=balanced&view=diagnostics#lab)                             | Points near y=x and residuals centered on zero  |
-| Does high correlation mean accuracy? | [Overprediction](https://gnuinu.github.io/viz-atlas/?lang=en&scenario=bias&view=diagnostics#lab)                           | Shifted points and negative residuals           |
-| Do errors grow with actual values?   | [Heteroscedasticity](https://gnuinu.github.io/viz-atlas/?lang=en&scenario=hetero&view=diagnostics#lab)                     | A fan-shaped residual distribution              |
-| What does the average hide?          | [One machine underperforms](https://gnuinu.github.io/viz-atlas/?lang=en&scenario=equipment&view=comparison#lab)            | EQ-03 errors and matched A/B improvements       |
-| Are narrow intervals trustworthy?    | [Overconfident intervals](https://gnuinu.github.io/viz-atlas/?lang=en&scenario=overconfident&model=A&view=uncertainty#lab) | Target vs. observed coverage and interval width |
-| Does performance hold over time?     | [Drift](https://gnuinu.github.io/viz-atlas/?lang=en&scenario=drift&view=time#lab)                                          | Late-period bias and daily error changes        |
+| What do good predictions look like?  | [Balanced](https://www.gnuinu.com/viz-atlas/?lang=en&scenario=balanced&view=diagnostics#lab)                             | Points near y=x and residuals centered on zero  |
+| Does high correlation mean accuracy? | [Overprediction](https://www.gnuinu.com/viz-atlas/?lang=en&scenario=bias&view=diagnostics#lab)                           | Shifted points and negative residuals           |
+| Do errors grow with actual values?   | [Heteroscedasticity](https://www.gnuinu.com/viz-atlas/?lang=en&scenario=hetero&view=diagnostics#lab)                     | A fan-shaped residual distribution              |
+| What does the average hide?          | [One machine underperforms](https://www.gnuinu.com/viz-atlas/?lang=en&scenario=equipment&view=comparison#lab)            | EQ-03 errors and matched A/B improvements       |
+| Are narrow intervals trustworthy?    | [Overconfident intervals](https://www.gnuinu.com/viz-atlas/?lang=en&scenario=overconfident&model=A&view=uncertainty#lab) | Target vs. observed coverage and interval width |
+| Does performance hold over time?     | [Drift](https://www.gnuinu.com/viz-atlas/?lang=en&scenario=drift&view=time#lab)                                          | Late-period bias and daily error changes        |
 
 ## Choose a visualization
 
@@ -57,7 +57,7 @@ Use the header language selector to switch between **한국어** and **English**
   <img src="docs/images/mobile-en.png" alt="Daily residual distributions and date slider on the English mobile opening screen" width="320" />
 </p>
 
-Screenshots show the actual v0.4.0 app. [Capture instructions](docs/SCREENSHOTS.md) include a script for regenerating Korean and English images.
+Screenshots show the actual v0.5.0 app. [Capture instructions](docs/SCREENSHOTS.md) include a script for regenerating Korean and English images.
 
 ## Run locally
 
