@@ -2981,7 +2981,7 @@ html[lang='en'] .nav-count {
   width: auto;
   min-width: 36px;
   flex: 1;
-  height: 28px;
+  height: 40px;
   margin: 0;
   appearance: auto;
   accent-color: #ffb078;
@@ -3180,5 +3180,29 @@ html[lang='en'] .nav-count {
   .time-line,
   .ecdf-line {
     transition: d 0.5s cubic-bezier(0.22, 0.72, 0.2, 1);
+  }
+}
+
+/* 사파리는 기본 모양의 선택칸에 준 높이를 무시해 19px로 납작해진다. 모양을 직접 그린다. */
+.language-select,
+.actual-band-filter select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 26px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%237d8a9a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 12px;
+}
+/* 손가락으로 잡기 쉽게 누르는 자리만 키운다. 보이는 막대 굵기는 그대로다. */
+@media (pointer: coarse) {
+  .tolerance-field input[type='range'] {
+    height: 44px;
+    margin: 0 0 -6px;
+    background: linear-gradient(var(--range-track), var(--range-track)) center / 100% 6px no-repeat;
+  }
+  .tolerance-field input[type='range']::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
   }
 }
