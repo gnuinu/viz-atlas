@@ -3206,3 +3206,17 @@ html[lang='en'] .nav-count {
     height: 24px;
   }
 }
+
+/* 일본어와 중국어는 낱말 사이에 빈칸이 없어서 글자마다 줄을 바꾸고, 그 나라 글자 모양의 서체를 먼저 씁니다. */
+:root:lang(ja) {
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans JP', sans-serif;
+}
+:root:lang(zh) {
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans SC',
+    sans-serif;
+}
+:root:is(:lang(ja), :lang(zh)) body * {
+  word-break: normal !important;
+}

@@ -264,7 +264,7 @@ test('stored appearance is applied before the React bundle loads', async ({ page
   await page.emulateMedia({ colorScheme: 'light' })
   await page.addInitScript(() => {
     localStorage.setItem('viz-atlas-theme', 'dark')
-    localStorage.setItem('viz-atlas-language', 'en')
+    localStorage.setItem('gnuinu:lang', 'en')
   })
   await page.route('**/assets/*.js', (route) => route.abort())
   await page.goto('./')
@@ -337,6 +337,31 @@ test('English covers every view, accessible chart labels and 320px layout', asyn
   await expect(page.getByRole('heading', { name: '숫자 너머의 이야기 읽기' })).toBeVisible()
   expect(errors).toEqual([])
 })
+
+for (const [lang, html, tabs] of [
+  ['ja', 'ja', ['精度診断', '条件別の比較', '不確実性', '時間ごとの推移']],
+  ['zh', 'zh-Hans', ['准确度诊断', '按条件比较', '不确定性', '随时间变化']],
+] as const) {
+  test(`${lang} covers every view without Korean or overflow at 320px`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 740 })
+    await page.goto(`./?lang=${lang}&scenario=overconfident`)
+    await expect(page.locator('html')).toHaveAttribute('lang', html)
+    for (const tab of tabs) {
+      await page.getByRole('tab', { name: tab, exact: true }).click()
+      await expect(page.locator('main')).not.toContainText(/[가-힣]/)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+        true,
+      )
+    }
+    for (const hash of ['patterns', 'guide']) {
+      await page.goto(`./?lang=${lang}#${hash}`)
+      await expect(page.locator('main')).not.toContainText(/[가-힣]/)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+        true,
+      )
+    }
+  })
+}
 
 test('language works with blocked storage and synchronizes across tabs', async ({
   page,

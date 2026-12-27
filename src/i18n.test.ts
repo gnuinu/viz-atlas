@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { languageSearch, translate } from './i18n'
 import { english } from './translations'
+import { chinese, japanese } from './translations.cjk'
 import { scenarios } from './data'
 
 describe('English translations', () => {
@@ -13,6 +14,15 @@ describe('English translations', () => {
     for (const [key, value] of Object.entries(english)) {
       expect(value).not.toMatch(/[가-힣]/)
       expect(value.match(/\{\d+\}/g)?.sort() ?? []).toEqual(key.match(/\{\d+\}/g)?.sort() ?? [])
+    }
+  })
+  it('has the same messages and placeholders in Japanese and Chinese', () => {
+    for (const words of [japanese, chinese]) {
+      expect(Object.keys(words).sort()).toEqual(Object.keys(english).sort())
+      for (const [key, value] of Object.entries(words)) {
+        expect(value).not.toMatch(/[가-힣]/)
+        expect(value.match(/\{\d+\}/g)?.sort() ?? []).toEqual(key.match(/\{\d+\}/g)?.sort() ?? [])
+      }
     }
   })
   it('interpolates counts and keeps Korean available using the same placeholders', () => {

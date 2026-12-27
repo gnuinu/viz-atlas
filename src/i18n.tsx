@@ -1,18 +1,36 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { english } from './translations'
+import { chinese, japanese } from './translations.cjk'
 
-export type Language = 'ko' | 'en'
-const storageKey = 'viz-atlas-language'
+export type Language = 'ko' | 'en' | 'ja' | 'zh'
+export const languages: [Language, string][] = [
+  ['ko', '한국어'],
+  ['en', 'English'],
+  ['ja', '日本語'],
+  ['zh', '简体中文'],
+]
+const dictionaries = { en: english, ja: japanese, zh: chinese }
+// www.gnuinu.com의 다른 페이지와 함께 쓰는 자리입니다. 예전에 이 앱에서만 고른 언어도 읽습니다.
+const storageKey = 'gnuinu:lang'
+const oldKey = 'viz-atlas-language'
 function valid(value: string | null): value is Language {
-  return value === 'ko' || value === 'en'
+  return languages.some(([id]) => id === value)
+}
+function browserLanguage(): Language {
+  // 검색 로봇에게는 원래의 한국어 화면을 보여 줍니다.
+  if (/bot|crawl|spider|preview/i.test(navigator.userAgent)) return 'ko'
+  const mine = (navigator.languages ?? [navigator.language]).map((tag) =>
+    tag.slice(0, 2).toLowerCase(),
+  )
+  return mine.includes('ko') ? 'ko' : (mine.find(valid) ?? 'en')
 }
 function storedLanguage(): Language {
   try {
-    const saved = localStorage.getItem(storageKey)
-    return valid(saved) ? saved : 'ko'
+    const saved = localStorage.getItem(storageKey) ?? localStorage.getItem(oldKey)
+    return valid(saved) ? saved : browserLanguage()
   } catch {
-    return 'ko'
+    return browserLanguage()
   }
 }
 function initialLanguage(): Language {
@@ -21,7 +39,7 @@ function initialLanguage(): Language {
 }
 export function translate(language: Language, message: string, ...values: (string | number)[]) {
   const key = message.trim().replace(/\s+/g, ' ')
-  const text = language === 'en' ? (english[key] ?? message) : message
+  const text = language === 'ko' ? message : (dictionaries[language][key] ?? message)
   return text.replace(/\{(\d+)\}/g, (placeholder, index) =>
     String(values[Number(index)] ?? placeholder),
   )
@@ -48,15 +66,16 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
   }
   useLayoutEffect(() => {
-    document.documentElement.lang = language
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute(
-        'content',
-        language === 'en'
-          ? 'Viz Atlas — An interactive lab for actual vs. predicted values. Explore errors, uncertainty, and machine-level performance.'
-          : 'Viz Atlas — 실제값과 예측값을 탐색하는 인터랙티브 데이터 시각화 실험실. 오차, 불확실성, 설비별 성능을 비교하세요.',
-      )
+    document.documentElement.lang = language === 'zh' ? 'zh-Hans' : language
+    document.querySelector('meta[name="description"]')?.setAttribute(
+      'content',
+      {
+        ko: 'Viz Atlas — 실제값과 예측값을 탐색하는 인터랙티브 데이터 시각화 실험실. 오차, 불확실성, 설비별 성능을 비교하세요.',
+        en: 'Viz Atlas — An interactive lab for actual vs. predicted values. Explore errors, uncertainty, and machine-level performance.',
+        ja: 'Viz Atlas：実測値と予測値を探索するデータ可視化の実験室。誤差、不確実性、設備別の性能を比べられます。',
+        zh: 'Viz Atlas：探索实际值与预测值的交互式数据可视化实验室。比较误差、不确定性和各设备表现。',
+      }[language],
+    )
   }, [language])
   useEffect(() => {
     const onPop = () => updateLanguage(initialLanguage())

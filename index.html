@@ -30,17 +30,23 @@
             : matchMedia('(prefers-color-scheme: dark)').matches
               ? 'dark'
               : 'light'
-        let savedLanguage
-        try {
-          savedLanguage = localStorage.getItem('viz-atlas-language')
-        } catch {}
-        const queryLanguage = new URLSearchParams(location.search).get('lang')
-        document.documentElement.lang =
-          queryLanguage === 'en' || queryLanguage === 'ko'
-            ? queryLanguage
-            : savedLanguage === 'en'
-              ? 'en'
-              : 'ko'
+        // src/i18n.tsx의 initialLanguage와 같은 순서로 고릅니다.
+        const known = (value) => ['ko', 'en', 'ja', 'zh'].includes(value)
+        let language = new URLSearchParams(location.search).get('lang')
+        if (!known(language)) {
+          try {
+            language =
+              localStorage.getItem('gnuinu:lang') ?? localStorage.getItem('viz-atlas-language')
+          } catch {}
+        }
+        if (!known(language)) {
+          const mine = navigator.languages.map((tag) => tag.slice(0, 2).toLowerCase())
+          language =
+            /bot|crawl|spider|preview/i.test(navigator.userAgent) || mine.includes('ko')
+              ? 'ko'
+              : (mine.find(known) ?? 'en')
+        }
+        document.documentElement.lang = language === 'zh' ? 'zh-Hans' : language
         document.documentElement.dataset.theme = theme
         document.querySelector('meta[name="theme-color"]').content =
           theme === 'dark' ? '#101318' : '#f2f4f6'
@@ -57,7 +63,10 @@
     <meta property="og:site_name" content="gnuinu" />
     <meta property="og:url" content="https://www.gnuinu.com/viz-atlas/" />
     <meta property="og:title" content="Viz Atlas" />
-    <meta property="og:description" content="예측이 어디서 얼마나 빗나갔는지 그림으로 보는 실험실" />
+    <meta
+      property="og:description"
+      content="예측이 어디서 얼마나 빗나갔는지 그림으로 보는 실험실"
+    />
     <meta property="og:image" content="https://www.gnuinu.com/og/viz-atlas.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />

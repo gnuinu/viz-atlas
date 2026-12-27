@@ -18,8 +18,8 @@ Each curve shows one day’s distribution of residuals (actual minus predicted).
 
 ## Explore the scenarios
 
-| Question                             | Demo                                                                                                                       | Look for                                        |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| Question                             | Demo                                                                                                                     | Look for                                        |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------- |
 | What do good predictions look like?  | [Balanced](https://www.gnuinu.com/viz-atlas/?lang=en&scenario=balanced&view=diagnostics#lab)                             | Points near y=x and residuals centered on zero  |
 | Does high correlation mean accuracy? | [Overprediction](https://www.gnuinu.com/viz-atlas/?lang=en&scenario=bias&view=diagnostics#lab)                           | Shifted points and negative residuals           |
 | Do errors grow with actual values?   | [Heteroscedasticity](https://www.gnuinu.com/viz-atlas/?lang=en&scenario=hetero&view=diagnostics#lab)                     | A fan-shaped residual distribution              |
@@ -51,7 +51,7 @@ Each curve shows one day’s distribution of residuals (actual minus predicted).
 - Korean and English menus, scenarios, charts, tooltips, accessible labels, library, and reading guide.
 - Light/dark themes, responsive layouts, light print styles, and reduced-motion support.
 
-Use the header language selector to switch between **한국어** and **English**. Your choice is saved in browser storage and synchronized across tabs. A shared URL with `lang=en` or `lang=ko` takes precedence over the saved preference. Switching languages preserves analysis conditions, selected samples, theme, metrics, and CSV content. Language changes also work when browser storage is restricted.
+Use the header language selector to switch between **한국어**, **English**, **日本語**, and **简体中文**. Your choice is saved in browser storage and synchronized across tabs. A shared URL with `lang=ko`, `en`, `ja`, or `zh` takes precedence over the saved preference. Switching languages preserves analysis conditions, selected samples, theme, metrics, and CSV content. Language changes also work when browser storage is restricted.
 
 <p align="center">
   <img src="docs/images/mobile-en.png" alt="Daily residual distributions and date slider on the English mobile opening screen" width="320" />
@@ -103,7 +103,7 @@ This project does not include trained models, real manufacturing data, CSV uploa
 
 React 19 · TypeScript · Vite 8 · D3 scales/shapes · Lucide · Vitest · Playwright. The app generates and evaluates data in the browser with no backend. Pretendard Variable loads from jsDelivr with system-font fallbacks.
 
-`src/i18n.tsx` manages language, URL settings, browser storage, and the React translation context. `src/translations.ts` contains English translations of Korean source messages with numeric interpolation placeholders. Analysis data keys remain independent of display language.
+`src/i18n.tsx` manages language, URL settings, browser storage, and the React translation context. `src/translations.ts` contains English translations of Korean source messages (`src/translations.cjk.ts` holds Japanese and Chinese) with numeric interpolation placeholders. Analysis data keys remain independent of display language.
 
 The independent visual theme references Toss’s [color-system design](https://toss.tech/article/43385) and [typography](https://tossmini-docs.toss.im/tds-mobile/foundation/typography/). Viz Atlas uses its own SVG logo and the openly licensed [Pretendard](https://github.com/orioncactus/pretendard) font.
 
@@ -116,4 +116,4 @@ GitHub Pages uses Vite base `/viz-atlas/`, hash navigation, and query settings. 
 - [MAPIE: Conformal prediction](https://mapie.readthedocs.io/en/stable/)
 - [Forecasting: Principles and Practice](https://otexts.com/fpp3/toolbox.html)
 
-Suggest techniques, interpretation improvements, or bugs through [Issues](https://github.com/gnuinu/viz-atlas/issues). Include the scenario, browser, and a reproducible shared URL. New visualizations should explain their question, calculation, interpretation, and limitations. Update both languages and relevant screenshots when changing the interface.
+Suggest techniques, interpretation improvements, or bugs through [Issues](https://github.com/gnuinu/viz-atlas/issues). Include the scenario, browser, and a reproducible shared URL. New visualizations should explain their question, calculation, interpretation, and limitations. Update all four languages and relevant screenshots when changing the interface.

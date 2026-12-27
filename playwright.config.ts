@@ -4,7 +4,7 @@ export default defineConfig({
   fullyParallel: true,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? 'github' : 'list',
-  use: { baseURL: 'http://127.0.0.1:4173/viz-atlas/', trace: 'retain-on-failure' },
+  use: { baseURL: 'http://127.0.0.1:4173/viz-atlas/', trace: 'retain-on-failure', locale: 'ko-KR' },
   projects: [
     {
       name: 'chromium',

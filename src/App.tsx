@@ -1,4 +1,5 @@
-import { useTranslation, languageSearch } from './i18n'
+import { languageSearch, languages, useTranslation } from './i18n'
+import type { Language } from './i18n'
 import { useEffect, useMemo, useState } from 'react'
 import {
   ArrowDownToLine,
@@ -355,14 +356,13 @@ export default function App() {
               className="language-select"
               aria-label={t('표시 언어')}
               value={language}
-              onChange={(event) => setLanguage(event.target.value as 'ko' | 'en')}
+              onChange={(event) => setLanguage(event.target.value as Language)}
             >
-              <option value="ko" lang="ko">
-                한국어
-              </option>
-              <option value="en" lang="en">
-                English
-              </option>
+              {languages.map(([id, name]) => (
+                <option key={id} value={id} lang={id === 'zh' ? 'zh-Hans' : id}>
+                  {name}
+                </option>
+              ))}
             </select>
             <button
               className="theme-toggle"
