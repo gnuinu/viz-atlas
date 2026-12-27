@@ -8,7 +8,7 @@ export const languages: [Language, string][] = [
   ['ko', '한국어'],
   ['en', 'English'],
   ['ja', '日本語'],
-  ['zh', '简体中文'],
+  ['zh', '中文'],
 ]
 const dictionaries = { en: english, ja: japanese, zh: chinese }
 // www.gnuinu.com의 다른 페이지와 함께 쓰는 자리입니다. 예전에 이 앱에서만 고른 언어도 읽습니다.
