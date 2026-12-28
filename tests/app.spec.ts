@@ -54,6 +54,48 @@ test('CSV exports the filtered data', async ({ page }) => {
   expect(text.split('\r\n')).toHaveLength(121)
 })
 
+test('my data reads pasted tables, files and groups without sending anything', async ({ page }) => {
+  const sent: string[] = []
+  page.on('request', (request) => {
+    if (request.method() !== 'GET') sent.push(request.url())
+  })
+  await page.goto('./#mine')
+  await page
+    .getByRole('textbox', { name: '표 붙여 넣기' })
+    .fill('site,y_pred,y_true\nA,1,2\nA,2,3\nB,9,4\nB,x,4')
+  await expect(page.getByRole('status').first()).toContainText(
+    '3줄을 읽었습니다. 숫자가 아닌 1줄은 뺐습니다.',
+  )
+  await expect(page.getByTestId('mine-mae')).toContainText('2.33')
+  await page.getByRole('button', { name: 'A', exact: true }).click()
+  await expect(page.getByTestId('mine-mae')).toContainText('1.00')
+  await page.getByRole('link', { name: '시각화 라이브러리' }).click()
+  await page.getByRole('link', { name: '내 데이터' }).click()
+  await expect(page.getByTestId('mine-mae')).toContainText('2.33')
+  await page.getByRole('button', { name: '비우기' }).click()
+  await expect(page.getByTestId('mine-mae')).toHaveCount(0)
+  await page.locator('input[type=file]').setInputFiles({
+    name: 'euc-kr.csv',
+    mimeType: 'text/csv',
+    // "실제,예측" 을 EUC-KR 로 적은 것
+    buffer: Buffer.from([
+      0xbd,
+      0xc7,
+      0xc1,
+      0xa6,
+      0x2c,
+      0xbf,
+      0xb9,
+      0xc3,
+      0xf8,
+      ...Buffer.from('\n1,2\n3,4\n'),
+    ]),
+  })
+  await expect(page.getByLabel('예측값', { exact: true })).toHaveValue('1')
+  await expect(page.getByTestId('mine-mae')).toContainText('1.00')
+  expect(sent).toEqual([])
+})
+
 test('mobile layout fits and navigation is operable', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await page.goto('./')
@@ -353,7 +395,7 @@ for (const [lang, html, tabs] of [
         true,
       )
     }
-    for (const hash of ['patterns', 'guide']) {
+    for (const hash of ['mine', 'patterns', 'guide']) {
       await page.goto(`./?lang=${lang}#${hash}`)
       await expect(page.locator('main')).not.toContainText(/[가-힣]/)
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(

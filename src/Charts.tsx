@@ -24,6 +24,23 @@ export function extent(values: number[], pad = 0.08): [number, number] {
     span = hi - lo || 1
   return [lo - span * pad, hi + span * pad]
 }
+/** 눈금의 소수 자리. 값의 폭이 좁을수록 자리를 늘리고, 아주 큰 값은 K, M 으로 줄인다. */
+export function digitsFor([lo, hi]: [number, number], base: number) {
+  const span = Math.abs(hi - lo) || 1
+  return span >= 5 ? base : Math.min(12, base + Math.ceil(Math.log10(5 / span)))
+}
+const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 2 })
+function tick(v: number, domain: [number, number]) {
+  const top = Math.max(Math.abs(domain[0]), Math.abs(domain[1]))
+  if (top >= 1e4) return compact.format(v)
+  if (top < 0.005 && v !== 0) return Number(v.toPrecision(3)).toExponential()
+  return String(Number(v.toFixed(digitsFor(domain, 1))))
+}
+/** 문구 속 단위 nm 을 바꾼다. 단위가 없으면 괄호째 뺀다. */
+export function withUnit(text: string, unit = 'nm') {
+  if (unit === 'nm') return text
+  return unit ? text.replace('nm', () => unit) : text.replace(/\s*[（(]nm[）)]/, '')
+}
 function useWidth() {
   const ref = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(400)
@@ -83,7 +100,7 @@ export function Frame({
           <g key={v}>
             <line x1={left} x2={right} y1={y(v)} y2={y(v)} className="grid-line" />
             <text x={left - 10} y={y(v) + 4} textAnchor="end" className="tick">
-              {Number(v.toFixed(1))}
+              {tick(v, yDomain)}
             </text>
           </g>
         ))}
@@ -91,7 +108,7 @@ export function Frame({
           <g key={v}>
             <line x1={x(v)} x2={x(v)} y1={top} y2={bottom} className="grid-line vertical" />
             <text x={x(v)} y={bottom + 21} textAnchor="middle" className="tick">
-              {xFormat ? xFormat(v) : Number(v.toFixed(1))}
+              {xFormat ? xFormat(v) : tick(v, xDomain)}
             </text>
           </g>
         ))}
@@ -117,18 +134,21 @@ export function ScatterPlot({
   selectedId,
   onSelect,
   residual = false,
+  unit,
 }: {
   data: Observation[]
   tolerance: number
   selectedId: string | null
   onSelect: (id: string) => void
   residual?: boolean
+  unit?: string
 }) {
   const { t } = useTranslation()
 
   const [hover, setHover] = useState<Observation | null>(null)
   const shown = hover && data.find((d) => d.id === hover.id)
   const domain = extent(data.flatMap((d) => [d.actual, d.predicted]))
+  const digits = digitsFor(domain, 2)
   const yDomain: [number, number] = residual
     ? extent([...data.map((d) => d.residual), tolerance, -tolerance, 0])
     : domain
@@ -137,8 +157,8 @@ export function ScatterPlot({
       <Frame
         xDomain={residual ? extent(data.map((d) => d.predicted)) : domain}
         yDomain={yDomain}
-        xLabel={residual ? t('예측값 (nm)') : t('실제값 (nm)')}
-        yLabel={residual ? t('잔차 · 실제 − 예측 (nm)') : t('예측값 (nm)')}
+        xLabel={withUnit(residual ? t('예측값 (nm)') : t('실제값 (nm)'), unit)}
+        yLabel={withUnit(residual ? t('잔차 · 실제 − 예측 (nm)') : t('예측값 (nm)'), unit)}
         square={!residual}
         title={
           residual
@@ -209,14 +229,16 @@ export function ScatterPlot({
       {shown && (
         <div className="chart-tooltip" role="tooltip">
           <strong>
-            {shown.id} · {shown.machine}
+            {shown.id}
+            {shown.machine && ` · ${shown.machine}`}
           </strong>
           <span>
             {' '}
-            {t('실제')} {shown.actual.toFixed(2)} {t('/ 예측')} {shown.predicted.toFixed(2)} nm
+            {t('실제')} {shown.actual.toFixed(digits)} {t('/ 예측')}{' '}
+            {shown.predicted.toFixed(digits)} {unit ?? 'nm'}
           </span>
           <span>
-            {t('잔차')} {shown.residual.toFixed(2)} nm
+            {t('잔차')} {shown.residual.toFixed(digits)} {unit ?? 'nm'}
           </span>
         </div>
       )}
@@ -326,11 +348,14 @@ export function ECDFPlot({
   b,
   tolerance,
   model,
+  unit,
 }: {
   a: Observation[]
+  /** 비우면 선 하나만 그린다. */
   b: Observation[]
   tolerance: number
   model: Model
+  unit?: string
 }) {
   const { t } = useTranslation()
 
@@ -340,11 +365,15 @@ export function ECDFPlot({
     <Frame
       xDomain={[0, max]}
       yDomain={[0, 104]}
-      xLabel={t('절대오차 허용 범위 (nm)')}
+      xLabel={withUnit(t('절대오차 허용 범위 (nm)'), unit)}
       yLabel={t('누적 비율 (%)')}
-      title={t(
-        '모델 A와 B의 절대오차 누적분포. 같은 허용 범위에서 높은 선이 더 많은 예측을 포함합니다.',
-      )}
+      title={
+        b.length
+          ? t(
+              '모델 A와 B의 절대오차 누적분포. 같은 허용 범위에서 높은 선이 더 많은 예측을 포함합니다.',
+            )
+          : t('절대오차 누적분포')
+      }
     >
       {(p) => (
         <>
@@ -361,6 +390,7 @@ export function ECDFPlot({
               ['B', b],
             ] as const
           ).map(([m, data]) => {
+            if (!data.length) return null
             const sorted = [...data].sort((x, y) => x.absoluteError - y.absoluteError)
             const points = [
               { error: 0, percent: 0 },
@@ -401,7 +431,7 @@ export function ECDFPlot({
             textAnchor={p.x(tolerance) > p.right - 70 ? 'end' : 'start'}
             className="reference-label"
           >
-            ±{tolerance} nm
+            ±{Number(tolerance.toPrecision(6))} {unit ?? 'nm'}
           </text>
         </>
       )}
@@ -413,10 +443,12 @@ export function IntervalPlot({
   data,
   selectedId,
   onSelect,
+  yLabel,
 }: {
   data: Observation[]
   selectedId: string | null
   onSelect: (id: string) => void
+  yLabel?: string
 }) {
   const { t } = useTranslation()
 
@@ -431,7 +463,7 @@ export function IntervalPlot({
       xDomain={[0, count + 1]}
       yDomain={extent(shown.flatMap((d) => [d.actual, d.lower, d.upper]))}
       xLabel={t('표시 순서 · 예측값 기준 정렬')}
-      yLabel={t('박막 두께 (nm)')}
+      yLabel={yLabel ?? t('박막 두께 (nm)')}
       title={t(
         '예측값 순서로 정렬한 {0}개 샘플의 예측 구간과 실제값. 전체 표본으로 포함률을 계산합니다.',
         count,

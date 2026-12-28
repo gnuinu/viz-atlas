@@ -2345,11 +2345,15 @@ th:nth-child(2) {
     margin-bottom: 22px;
   }
   .intro-actions {
+    flex-wrap: wrap;
     width: 100%;
   }
   .intro-actions .button {
     flex: 1;
     font-size: 13px;
+  }
+  .intro-actions a.button {
+    flex-basis: 100%;
   }
   .dataset-strip {
     font-size: 12px;
@@ -3219,4 +3223,193 @@ html[lang='en'] .nav-count {
 }
 :root:is(:lang(ja), :lang(zh)) body * {
   word-break: normal !important;
+}
+
+/* ── 내 데이터 ─────────────────────────────────────────────── */
+.mine-input {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
+  gap: 20px 24px;
+  padding: 24px 28px;
+  outline: 2px dashed transparent;
+  outline-offset: -8px;
+}
+.mine-input.is-over {
+  outline-color: var(--blue);
+}
+.mine-input textarea {
+  width: 100%;
+  min-height: 170px;
+  padding: 14px 16px;
+  resize: vertical;
+  color: var(--text);
+  background: var(--canvas);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font:
+    13px/1.6 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+  white-space: pre;
+}
+.mine-input textarea::placeholder {
+  color: var(--muted);
+}
+.mine-file {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 120px;
+  padding: 16px;
+  color: var(--blue-text);
+  background: var(--canvas);
+  border-radius: 12px;
+}
+.mine-file strong {
+  overflow-wrap: anywhere;
+}
+.mine-file svg {
+  flex-shrink: 0;
+}
+.mine-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mine-actions .button:not(.dark) {
+  background: var(--canvas);
+}
+.mine-hint {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.mine-columns {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 14px 12px;
+}
+.mine-column {
+  min-width: 0;
+}
+.mine-column .field-label {
+  margin-bottom: 6px;
+}
+.mine-column select {
+  text-overflow: ellipsis;
+}
+.mine-column input {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 14px;
+  color: var(--text);
+  background: var(--canvas);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.mine-status {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--positive);
+  font-size: 13px;
+  font-weight: 600;
+}
+.mine-status.is-bad {
+  color: var(--negative);
+}
+.mine-tune {
+  display: grid;
+  grid-template-columns: minmax(200px, 300px) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px 36px;
+  padding: 20px 28px;
+}
+.mine-tune:not(:has(.machine-filter)) {
+  grid-template-columns: minmax(200px, 420px);
+}
+.mine-tune .field-label {
+  justify-content: space-between;
+}
+.mine-tune input {
+  width: 100%;
+}
+.mine-tune .machine-filter {
+  flex-wrap: wrap;
+}
+.chart-card.is-wide {
+  grid-column: 1 / -1;
+}
+.mine-groups {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 4px 14px 14px;
+  list-style: none;
+}
+.mine-groups button {
+  display: grid;
+  grid-template-columns: minmax(64px, 22%) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 14px;
+  width: 100%;
+  padding: 10px;
+  color: var(--text);
+  text-align: left;
+  background: transparent;
+  border-radius: 12px;
+}
+.mine-groups button:hover,
+.mine-groups [aria-pressed='true'] {
+  background: var(--canvas);
+}
+.mine-groups strong {
+  overflow: hidden;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mine-groups b {
+  font-variant-numeric: tabular-nums;
+}
+.mine-groups small {
+  grid-column: 2 / -1;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.mine-bar {
+  height: 12px;
+  overflow: hidden;
+  background: var(--grid);
+  border-radius: 4px;
+}
+.mine-bar i {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  background: var(--chart-bar);
+  border-radius: 4px;
+}
+@media (max-width: 800px) {
+  .mine-input,
+  .mine-tune,
+  .mine-tune:not(:has(.machine-filter)) {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px;
+  }
+  .mine-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* 16px 아래로 내리면 아이폰이 입력할 때 화면을 확대한다. */
+  .mine-input textarea,
+  .mine-column input {
+    font-size: 16px;
+  }
 }

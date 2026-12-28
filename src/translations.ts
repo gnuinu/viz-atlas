@@ -1,5 +1,38 @@
 // Korean source messages and their English equivalents. Numeric placeholders are interpolated.
 export const english: Record<string, string> = {
+  '내 데이터': 'My data',
+  '내 데이터로 보기': 'Use my data',
+  '절대오차 누적분포': 'Cumulative distribution of absolute error',
+  없음: 'None',
+  '내 예측은 어떤 모양일까요?': 'What shape are your predictions?',
+  '실제값과 예측값이 담긴 표를 붙여 넣으면 같은 차트로 보여 줍니다.':
+    'Paste a table with actual and predicted values to see it in the same charts.',
+  '이 브라우저 안에서만 읽습니다': 'Read only in this browser',
+  '표 넣기': 'Add a table',
+  '표 붙여 넣기': 'Paste a table',
+  'CSV 파일 열기': 'Open a CSV file',
+  비우기: 'Clear',
+  '예시로 보기': 'Try an example',
+  '엑셀이나 스프레드시트에서 복사해 붙여 넣어도 됩니다. 파일을 이 칸에 끌어다 놓아도 열립니다.':
+    'You can paste straight from Excel or a spreadsheet, or drop a file here.',
+  '나누어 볼 열': 'Group by',
+  '구간 아래 끝': 'Interval lower end',
+  '구간 위 끝': 'Interval upper end',
+  단위: 'Unit',
+  '파일을 읽지 못했습니다. CSV로 저장한 파일인지 확인해 주세요.':
+    'Could not read the file. Check that it was saved as CSV.',
+  '{0}줄을 읽었습니다.': 'Read {0} rows.',
+  '숫자로 된 열이 두 개 필요합니다. 실제값과 예측값 열을 골라 주세요.':
+    'Two numeric columns are needed. Choose the actual and predicted columns.',
+  '숫자가 아닌 {0}줄은 뺐습니다.': 'Left out {0} rows that were not numbers.',
+  '길어서 앞의 {0}줄만 봅니다.': 'The table is long, so only the first {0} rows are used.',
+  '결정계수 R² {0}': 'R² {0}',
+  '구간이 실제값을 포함한 비율 {0}%': 'Intervals contain the actual value {0}% of the time',
+  '{0} 안에 {1}%가 들어옵니다.': '{1}% of predictions fall within {0}.',
+  '{0}별 오차': 'Error by {0}',
+  '오차가 큰 순서': 'Largest error first',
+  '막대는 평균 절대오차입니다. 줄을 누르면 그 묶음만 봅니다.':
+    'Bars show mean absolute error. Click a row to view only that group.',
   '선택한 조건에 해당하는 샘플이 없습니다.': 'No samples match these filters.',
   '시나리오 탐색': 'Explore scenarios',
   '날짜별 잔차 분포': 'Daily residual distributions',

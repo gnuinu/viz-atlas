@@ -23,12 +23,14 @@ import {
   ScatterChart,
   SlidersHorizontal,
   Sparkles,
+  Table2,
   X,
 } from 'lucide-react'
 import { HomeLink } from './HomeLink'
 import { useTheme } from './useTheme'
 import { ResidualAtlas } from './ResidualAtlas'
 import { ChartCard } from './ChartCard'
+import { MyData } from './MyData'
 import { CalibrationPanel, ComparisonView } from './AdvancedDiagnostics'
 import { filterObservations } from './diagnostics'
 import { BoxPlot, CoveragePlot, ECDFPlot, IntervalPlot, ScatterPlot, TimePlot } from './Charts'
@@ -56,9 +58,16 @@ const openedWithConditions =
 
 const prefersStill = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-type Page = 'lab' | 'patterns' | 'guide'
+type Page = 'lab' | 'mine' | 'patterns' | 'guide'
+const pageTitles = {
+  lab: 'Prediction Lab',
+  mine: '내 데이터',
+  patterns: '시각화 라이브러리',
+  guide: '읽는 법 & 노트',
+}
 function readPage(): Page {
-  return location.hash === '#patterns' ? 'patterns' : location.hash === '#guide' ? 'guide' : 'lab'
+  const name = location.hash.slice(1)
+  return name === 'mine' || name === 'patterns' || name === 'guide' ? name : 'lab'
 }
 function Legend({
   type = 'scatter',
@@ -179,7 +188,7 @@ export default function App() {
     }
   }, [toast])
   useEffect(() => {
-    document.title = `Viz Atlas — ${page === 'lab' ? 'Prediction Lab' : page === 'patterns' ? t('시각화 라이브러리') : t('읽는 법 & 노트')}`
+    document.title = `Viz Atlas — ${t(pageTitles[page])}`
   }, [page, t])
   const allA = useMemo(() => createDataset(scenario, 'A'), [scenario])
   const allB = useMemo(() => createDataset(scenario, 'B'), [scenario])
@@ -276,6 +285,13 @@ export default function App() {
             <span className="nav-dot" />
           </a>
           <a
+            href="#mine"
+            className={page === 'mine' ? 'nav-item active' : 'nav-item'}
+            aria-current={page === 'mine' ? 'page' : undefined}
+          >
+            <Table2 size={18} /> {t('내 데이터')}
+          </a>
+          <a
             href="#patterns"
             className={page === 'patterns' ? 'nav-item active' : 'nav-item'}
             aria-current={page === 'patterns' ? 'page' : undefined}
@@ -343,13 +359,7 @@ export default function App() {
             </button>
             <span>{t('워크스페이스')}</span>
             <span className="breadcrumb-slash">/</span>
-            <strong>
-              {page === 'lab'
-                ? 'Prediction Lab'
-                : page === 'patterns'
-                  ? t('시각화 라이브러리')
-                  : t('읽는 법 & 노트')}
-            </strong>
+            <strong>{t(pageTitles[page])}</strong>
           </div>
           <div className="topbar-right">
             <select
@@ -426,6 +436,9 @@ export default function App() {
                   <span className="synthetic-tag">{t('합성 데이터')}</span>
                 </div>
                 <div className="intro-actions">
+                  <a className="button" href="#mine">
+                    <Table2 size={15} /> {t('내 데이터로 보기')}
+                  </a>
                   <button className="button" onClick={copyLink}>
                     <Link2 size={15} /> {t('링크 공유')}{' '}
                   </button>
@@ -991,6 +1004,8 @@ export default function App() {
                 </a>
               </div>
             </>
+          ) : page === 'mine' ? (
+            <MyData />
           ) : page === 'patterns' ? (
             <>
               <div className="page-intro">

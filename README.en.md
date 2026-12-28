@@ -59,6 +59,12 @@ Use the header language selector to switch between **한국어**, **English**, *
 
 Screenshots show the actual v0.5.0 app. [Capture instructions](docs/SCREENSHOTS.md) include a script for regenerating Korean and English images.
 
+### Use my data
+
+Paste a table with actual and predicted values into [My data](https://www.gnuinu.com/viz-atlas/#mine), or open a CSV file, to see it in the same charts and metrics. The columns for actual, predicted, interval ends and groups are guessed from their names, and you can change them. Tables separated by commas, tabs or semicolons all work, and so do CSV files exported from this app.
+
+The table is read only in your browser. Nothing is sent or saved. The first 20,000 rows are used, and scatter plots thin out beyond 2,500 points while keeping the largest errors. Metrics always use every row read.
+
 ## Run locally
 
 Node.js 24 LTS is recommended; minimum version: 22.12.
